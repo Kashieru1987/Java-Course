@@ -1,8 +1,3 @@
-//
-// Day of the week calculator
-// HL 2016
-//
-
 /**
  * Day of the week calculator
  * HL 2016
