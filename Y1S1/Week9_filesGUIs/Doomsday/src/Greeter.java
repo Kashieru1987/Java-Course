@@ -4,6 +4,7 @@ import java.awt.event.*;
 public class Greeter extends JFrame {
 	public static void main(String[] args) {
 		// create an instance of JFrame - a swing window
+		new Greeter();
 	}
 
 	public Greeter() {
