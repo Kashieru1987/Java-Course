@@ -1,60 +1,44 @@
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
-/*
- * Multiple classes can be in a single .java file - as long as only one is public.
- * That public class must be the same as the file name (e.g. public class Greeter mimics
- * the name of the file - Greeter.java)
- */
-public class GreeterPanel extends JPanel implements ActionListener {
-	JLabel outLabel;
-	JTextField inField;
-	JLabel inFieldLabel;
-	JButton greetButton;
-	JButton byeButton;
+public class GreeterPanel extends JPanel {
+	final JLabel outLabel;
+	final JTextField inField;
+	final JLabel inFieldLabel;
+	final JButton greetButton;
+	final JButton byeButton;
 
-	GreeterPanel() {
+	public GreeterPanel() {
 		outLabel = new JLabel("");
 		inFieldLabel = new JLabel("Name:");
 		inField = new JTextField(20);
 
 		greetButton = new JButton("Greet!");
-		greetButton.addActionListener(this);
-		byeButton = new JButton("Bye!");
-		byeButton.addActionListener(this);
+		greetButton.addActionListener(event -> {
+			final String name = inField.getText();
+			outLabel.setText("Hello, " + name);
+			if(!isAlphabetical(name))
+				outLabel.setText(outLabel.getText() + " , that's an interesting name");
+		});
 
-		add(inFieldLabel);
-		add(inField);
-		add(greetButton);
-		add(byeButton);
-		add(outLabel);
+		byeButton = new JButton("Bye!");
+		byeButton.addActionListener(event -> {
+			outLabel.setText("Bye, " + inField.getText());
+		});
+
+		this.add(inFieldLabel);
+		this.add(inField);
+		this.add(greetButton);
+		this.add(byeButton);
+		this.add(outLabel);
 	}
 
-	boolean IsAlphabetical(String name) {
-		boolean allAlphabet = true;
+	// should an empty string be alphabetical?
+	private boolean isAlphabetical(String name) {
 		for (int i = 0; i < name.length(); i++) {
 			char c = name.charAt(i);
-			if (!((c == ' ') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))) {
-				allAlphabet = false;
-				break; // quit the loop early - we've seen enough
-			}
+			if (!((c == ' ') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')))
+				return false;
 		}
-		return allAlphabet;
-	}
-
-	public void actionPerformed(ActionEvent event) {
-		if (event.getSource() == greetButton) {
-			String name = inField.getText();
-			if (IsAlphabetical(name)) {
-				outLabel.setText("Hello, " + name);
-			} else {
-				outLabel.setText("Hello, " + name + ", that's an interesting name");
-			}
-		} else if (event.getSource() == byeButton) {
-			String name = inField.getText();
-
-			outLabel.setText("Bye, " + name);
-		}
+		return true;
 	}
 }
