@@ -2,35 +2,36 @@
 // Day of the week calculator
 // HL 2016
 //
-public class Doomsday {
-	static int monthDays[] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-	static int centuryDays[] = { 5, 3, 2, 0 };
-	static int doomsdays[] = { 3, 28, 7, 4, 9, 6, 11, 8, 5, 10, 7, 12 };
 
-	static boolean leapYear(int year) {
+/**
+ * Day of the week calculator
+ * HL 2016
+ */
+public class Doomsday {
+	private static final int[] monthDays = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+	private static final int[] centuryDays = { 5, 3, 2, 0 };
+	private static final int[] doomsdays = { 3, 28, 7, 4, 9, 6, 11, 8, 5, 10, 7, 12 };
+
+	private static boolean leapYear(int year) {
 		return ((year % 400) != 0) && ((year % 4) == 0);
 	}
 
-	static boolean validDate(int day, int month, int year) {
+	private static boolean validDate(int day, int month, int year) {
 		if (year < 1583)
 			return false; // Gregorian calendar started in 1582
 		if (month < 1 || month > 12)
 			return false;
 		if (day < 1)
 			return false;
+
 		if (month == 2) {
 			if (leapYear(year)) {
-				if (day > 29)
-					return false;
+				return day <= 29;
 			} else {
-				if (day > 28)
-					return false;
+				return day <= 28;
 			}
-		} else {
-			if (day > monthDays[month - 1])
-				return false;
 		}
-		return true;
+		return day <= monthDays[month - 1];
 	}
 
 	public static int getDayOfWeek(int day, int month, int year) {
