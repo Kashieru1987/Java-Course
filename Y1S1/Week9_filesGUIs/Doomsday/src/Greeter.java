@@ -8,7 +8,7 @@ public class Greeter extends JFrame {
 
 	public Greeter() {
 		this.setTitle("Greeter");
-		this.setSize(300, 200);
+		this.setSize(300, 300);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
 		// add an instance of MyPanel
