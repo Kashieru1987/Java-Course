@@ -1,5 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class GreeterPanel extends JPanel {
 	final JLabel outLabel;
@@ -66,6 +68,12 @@ public class GreeterPanel extends JPanel {
 			labelResult.setText("Result: " + (num1 / num2));
 		});
 
+		final ActionListener al = new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+
+			}
+		};
 
 		this.add(inFieldLabel);
 		this.add(inField);
@@ -85,9 +93,10 @@ public class GreeterPanel extends JPanel {
 		operatorBox.add(buttonMultiply);
 		operatorBox.add(buttonDivide);
 
+		numBox.add(operatorBox);
+		numBox.add(labelResult);
+
 		this.add(numBox);
-		this.add(operatorBox);
-		this.add(labelResult);
 	}
 
 	private boolean isAlphabetical(String name) {
