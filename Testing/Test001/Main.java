@@ -7,12 +7,15 @@ public class Main {
 
     public List<Integer> operation(List<Integer> nums) {
         return nums.stream()
-                .map(n -> n % 10)
+                .map(n -> n*n  + 10)
+                .filter(n -> !(n % 10 == 5 || n % 10 == 6))
                 .collect(Collectors.toList());
     }
 
     public List<String> addStar(List<String> strings) {
         return strings.stream()
+                .map(s -> s + "y")
+                .filter(s -> !s.contains("yy"))
                 .collect(Collectors.toList());
     }
 
